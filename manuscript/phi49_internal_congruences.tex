@@ -1,0 +1,602 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Rl}{\mathcal{R}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\pb}{\overline{p}_{49}}
+\DeclareMathOperator{\ord}{ord}
+
+\title[Internal congruences for Ramanujan theta quotients at 7]{Genus-one internal congruences for Ramanujan theta quotients at the prime 7}
+
+\author{}
+
+\subjclass[2020]{11P83 (primary); 11F33, 05A17 (secondary)}
+\keywords{Ramanujan theta functions, internal congruences, regular overpartitions, modular curves, Atkin--Lehner involutions, $U$-operators}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\pb(n)$ be the number of overpartitions of $n$ with no part divisible by $49$; its generating function is the quotient $\varphi(-q^{49})/\varphi(-q)$ of Ramanujan theta functions. We prove the infinite family of \emph{internal} congruences
+\[
+\pb(7^{r+1}n)\equiv\pb(7^rn)\pmod{7^r}\qquad(r\ge1,\ n\ge0),
+\]
+the prime-$7$ analogue of recent results modulo powers of $3$ and $5$. The new feature is that the modular curve governing the problem, $X_0(14)$, has genus one rather than genus zero. We work with explicit coordinates on this curve due to Banerjee and Smoot, a family of $7$-adic lattices of functions, and the fact that one cusp of $X_0(14)$ is fixed by the operator $U_7$. An Atkin--Lehner involution transfers the family to the companion quotient $\psi(q^{49})/\psi(q)$, giving a shifted congruence family. We also determine the next $7$-adic digit: the normalized differences $(\pb(7^{r+1}n)-\pb(7^rn))/7^r$ are congruent modulo $7$ to $5^{r-1}$ times the coefficients of one fixed series. A Sturm-bound argument for a quadratic twist shows that this series vanishes modulo $7$ on four residue classes, which gives one extra power of $7$ for $n\equiv0,3,5,6\pmod7$ and shows that the modulus $7^r$ cannot be improved for all $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The functions}
+Ramanujan's theta functions are
+\[
+\varphi(q)=\sum_{n\in\Z}q^{n^2},\qquad\psi(q)=\sum_{n\ge0}q^{n(n+1)/2}\qquad(|q|<1).
+\]
+For a positive integer $k$ put
+\[
+\Phi_k(q)=\frac{\varphi(-q^k)}{\varphi(-q)},\qquad\Psi_k(q)=\frac{\psi(q^k)}{\psi(q)} .
+\]
+For $k=49$, Euler's product formulas give
+\[
+\Phi_{49}(q)=\prod_{\substack{m\ge1\\49\nmid m}}\frac{1+q^m}{1-q^m}=\sum_{n\ge0}\pb(n)q^n,
+\]
+where $\pb(n)$ counts the \emph{$49$-regular overpartitions} of $n$: overpartitions (partitions in which the first occurrence of each part may be overlined) with no part divisible by $49$ \cite{Shen}. We write $\Psi_{49}(q)=\sum_{n\ge0}t_{49}(n)q^n$.
+
+\subsection{Internal congruences}
+An \emph{internal congruence} relates values of the same function at two arguments, here $7^{r+1}n$ and $7^rn$, rather than asserting that a single value is divisible by something. Chern and Tang proved internal congruences modulo arbitrary powers of $3$ for $\Phi_3$ and $\Psi_3$ \cite{ChernTang}. Chern, Smoot and Tang proved, among other results, $\overline p_{25}(5^{\alpha+1}n)\equiv\overline p_{25}(5^\alpha n)\pmod{5^\alpha}$ and obtained the companion family for $\Psi_{25}$ by an Atkin--Lehner transformation \cite{ChernSmootTang}. This paper treats the prime $7$. The new difficulty is that the relevant modular curve, $X_0(14)$, has genus one, whereas the prime-$3$ and prime-$5$ arguments use curves of genus zero.
+
+\subsection{Main results}
+For a power series $f=\sum a_nq^n$ and a positive integer $m$, let $U_mf=\sum a_{mn}q^n$. Write $\nu_7$ for the $7$-adic valuation.
+
+\begin{theorem}\label{thm:main}
+For every $r\ge1$ and $n\ge0$,
+\[
+\pb(7^{r+1}n)\equiv\pb(7^rn)\pmod{7^r}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:companion}
+For every $r\ge1$ and $n\ge0$,
+\[
+t_{49}(7^{r+1}n+7^{r+1}-6)\equiv t_{49}(7^rn+7^r-6)\pmod{7^r}.
+\]
+\end{theorem}
+
+The shift $6=(49-1)/8$ is the analogue of the shift $3=(25-1)/8$ in the level-$25$ family.
+
+To describe the next $7$-adic digit we need the coordinates $x$ and $y$ on $X_0(14)$ defined in Section~\ref{sec:coords}; both are power series in $q$ with integer coefficients beginning $x=q+4q^2+\cdots$ and $y=q+5q^2+\cdots$.
+
+\begin{theorem}\label{thm:residual}
+Let
+\[
+E_r(q)=\frac{U_7^{\,r+1}\Phi_{49}-U_7^{\,r}\Phi_{49}}{7^r}=\sum_{n\ge0}\frac{\pb(7^{r+1}n)-\pb(7^rn)}{7^r}\,q^n,\qquad h=x+2x^2+y .
+\]
+Then, for every $r\ge1$, $E_r\equiv5^{r-1}h\pmod7$, coefficient by coefficient.
+\end{theorem}
+
+\begin{corollary}\label{cor:extra}
+For every $r\ge1$ and every $n\equiv0,3,5,6\pmod7$,
+\[
+\pb(7^{r+1}n)\equiv\pb(7^rn)\pmod{7^{r+1}}.
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:sharp}
+For every $r\ge1$, $\nu_7\bigl(\pb(7^{r+1})-\pb(7^r)\bigr)=r$. In particular the modulus $7^r$ in Theorem~\ref{thm:main} cannot be replaced by $7^{r+1}$ for all $n$.
+\end{corollary}
+
+\subsection{Method and outline}
+We follow the localization method of Banerjee and Smoot \cite{BanerjeeSmoot}. The functions $U_7^{\,r}\Phi_{49}$ are modular functions on $X_0(14)$ whose only pole is at the cusp $[0]$, so each is a polynomial in two coordinates $x$ and $y$ (Section~\ref{sec:coords}). We track the $7$-adic size of the coefficients through lattices of such polynomials (Section~\ref{sec:lattices}), on which $U_7$ raises the $7$-adic valuation by one except in a single direction. That direction is removed by evaluating at the cusp $[1/7]$, whose value is unchanged by $U_7$ (Section~\ref{sec:cusp}). Section~\ref{sec:main} proves Theorem~\ref{thm:main}, Section~\ref{sec:atkin} transfers it to $\Psi_{49}$, and Sections~\ref{sec:support}--\ref{sec:residual} prove Theorem~\ref{thm:residual} and the corollaries. Section~\ref{sec:previous} discusses related work and Section~\ref{sec:verification} the computer checks. Several steps require finite computations with exact rational arithmetic; all are described precisely and the corresponding programs accompany the paper.
+
+\subsection{Background and notation}
+We write $q=e^{2\pi i\tau}$ with $\tau$ in the upper half-plane $\mathbb H$, $(a;q)_\infty=\prod_{m\ge0}(1-aq^m)$, and $\eta(\tau)=q^{1/24}(q;q)_\infty$ for the Dedekind eta function. An \emph{eta quotient} is a product $\prod_\delta\eta(\delta\tau)^{r_\delta}$.
+
+For a positive integer $N$, $\Gamma_0(N)$ is the group of integer matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ of determinant $1$ with $N\mid c$; it acts on $\mathbb H\cup\Q\cup\{\infty\}$ by M\"obius transformations, and $X_0(N)$ is the compactified quotient, a compact Riemann surface. The \emph{cusps} are the orbits of $\Q\cup\{\infty\}$; for squarefree $N$, the cusp $a/c$ (in lowest terms) is determined by $\gcd(c,N)$, so $X_0(14)$ has the four cusps $[0],[1/2],[1/7],[\infty]$, and $[1/14]=[\infty]$. A \emph{modular function} on $\Gamma_0(N)$ is a meromorphic function on $\mathbb H$, invariant under $\Gamma_0(N)$, and meromorphic at the cusps; it is the same as a meromorphic function on $X_0(N)$. For a divisor $D$ on $X_0(14)$ supported at $[0]$ we write $L(d[0])$ for the space of modular functions holomorphic away from $[0]$ with a pole of order at most $d$ there. Since $X_0(14)$ has genus one, the Riemann--Roch theorem gives $\dim L(d[0])=d$ for $d\ge1$.
+
+The operator $U_7$ maps modular functions on $\Gamma_0(14)$ to modular functions on $\Gamma_0(14)$, because $7\mid14$; it also maps $\Gamma_0(98)$ to $\Gamma_0(14)$, because $7^2\mid98$ \cite[\S5.2]{DiamondShurman}. We use the local ring $\Rl=\Z_{(7)}=\{a/b\in\Q:\ 7\nmid b\}$ of rational numbers whose denominators are prime to $7$, and $\Z_7$ for the $7$-adic integers.
+
+\section{Coordinates on \texorpdfstring{$X_0(14)$}{X0(14)}}\label{sec:coords}
+
+Following Banerjee and Smoot \cite{BanerjeeSmoot}, define
+\[
+z=\frac{(q^2;q^2)_\infty^7(q^7;q^7)_\infty}{(q;q)_\infty^7(q^{14};q^{14})_\infty},\qquad x=\frac{z-1}7,\qquad
+y_0=\frac{(q^2;q^2)_\infty^4(q^7;q^7)_\infty^8}{(q;q)_\infty^8(q^{14};q^{14})_\infty^4},\qquad y=\frac{y_0-1}8 .
+\]
+Both $z$ and $y_0$ are eta quotients of weight $0$ on $\Gamma_0(14)$, and $x,y\in\Z[[q]]$. Banerjee and Smoot show that the functions on $X_0(14)$ with poles only at $[0]$ are exactly the polynomials in $x$ and $y$:
+\[
+\bigcup_{d\ge0}L(d[0])=\C[x]\oplus y\,\C[x].
+\]
+Ligozat's formula for the orders of eta quotients at cusps shows that the orders of $z$ and $y_0$ at the cusps with denominators $1,2,7,14$ are $(-2,2,0,0)$ and $(-3,0,3,0)$ respectively. So $x$ and $y$ have poles of orders $2$ and $3$ at $[0]$ and no other poles, and the monomials $x^m$ and $yx^m$ have pole orders $2m$ and $2m+3$. In particular, for $d\ge1$,
+\begin{equation}\label{eq:basis}
+L(d[0])\ \text{has basis}\quad1,x,\dots,x^{\lfloor d/2\rfloor},\ y,yx,\dots,yx^{\lfloor(d-3)/2\rfloor}.
+\end{equation}
+
+\emph{Identity certificates.} Two functions in $L(d[0])$ that agree to order $q^d$ at $\infty$ are equal: their difference has at most $d$ poles counted with multiplicity, so it cannot have a zero of order $d+1$ unless it is zero. All identities between functions on $X_0(14)$ below are proved this way, by comparing finitely many $q$-coefficients.
+
+A simplification special to this problem is that $y_0$ is the fourth power of a level-$7$ theta quotient:
+\begin{equation}\label{eq:y0}
+1+8y=y_0=\frac{\eta(2\tau)^4\eta(7\tau)^8}{\eta(\tau)^8\eta(14\tau)^4}=\Bigl(\frac{\varphi(-q^7)}{\varphi(-q)}\Bigr)^4,
+\end{equation}
+which follows from $\varphi(-q)=(q;q)_\infty^2/(q^2;q^2)_\infty$.
+
+\begin{proposition}[The curve]\label{prop:curve}
+The coordinates satisfy
+\[
+7y^2+(1-5x)y=x+3x^2+8x^3 .
+\]
+Equivalently, with $u=1+8x$ and $w=1+8y$, $7w^2-(5u+1)w-u^3=0$; and with $v=14w-(5u+1)$, $v^2=(7u+1)(4u^2+3u+1)$.
+\end{proposition}
+
+\begin{proof}
+The difference of the two sides lies in $L(6[0])$, and its $q$-expansion vanishes through $q^6$; by the identity certificate it is zero. The other forms are algebraic rearrangements.
+\end{proof}
+
+The function that Banerjee and Smoot single out as the exceptional integral function becomes, by Proposition~\ref{prop:curve},
+\begin{equation}\label{eq:rL}
+r_L:=\frac{x+3x^2+x^3+6y+5xy}7=y^2+y-x^3\in\Z[[q]].
+\end{equation}
+Its expression in the basis \eqref{eq:basis} has denominator $7$, although its $q$-expansion is integral.
+
+\section{The cusp fixed by \texorpdfstring{$U_7$}{U7}}\label{sec:cusp}
+
+Let $C=[1/7]$. Since $y_0$ has a zero at $C$ and $z$ does not,
+\begin{equation}\label{eq:cuspvalues}
+y(C)=-\tfrac18,\qquad x(C)=-\tfrac18,\qquad z(C)=\tfrac18 .
+\end{equation}
+Indeed, $y(C)=-1/8$ because $y_0(C)=0$, and substituting $y=-1/8$ in Proposition~\ref{prop:curve} gives $-(8x+1)^3/64=0$, so $x(C)=-1/8$ and $z(C)=1+7x(C)=1/8$.
+
+\begin{lemma}\label{lem:fixed}
+If $f$ is a modular function on $\Gamma_0(14)$ that is holomorphic at $C$, then $(U_7f)(C)=f(C)$.
+\end{lemma}
+
+\begin{proof}
+For weight zero, $U_7f(\tau)=\frac17\sum_{j=0}^6f\bigl(\frac{\tau+j}7\bigr)$. As $\tau\to1/7$ vertically, the seven arguments tend vertically to the rational numbers $(1+7j)/49$. Each has denominator $49$, and $\gcd(49,14)=7$, so each is a cusp equivalent to $C$. A function holomorphic at a cusp tends to its value there along vertical approach, so each summand tends to $f(C)$.
+\end{proof}
+
+\section{Lattices of \texorpdfstring{$7$}{7}-adically small functions}\label{sec:lattices}
+
+Banerjee and Smoot \cite[Theorem~3.1 and Appendix]{BanerjeeSmoot} describe how $U_7$ acts on the monomials $y^\beta x^m/z^n$ ($\beta\in\{0,1\}$): the image is a combination of monomials $y^\gamma x^{m'}/z^{7n}$ whose coefficients have $7$-adic valuation at least explicit functions $\pi^{(1)}_{\beta\gamma}(m,m')$. We use only the ordinary operator $U_7$ (their $U^{(1)}$), in both directions, and the following four functions quoted from \cite{BanerjeeSmoot}:
+\[
+\begin{aligned}
+\pi^{(1)}_{00}(m,r)&=\begin{cases}\lfloor(7r+2)/9\rfloor,&m\le3,\ r\ge9,\\ \max\{0,\lfloor(7r-m)/9\rfloor\},&\text{otherwise},\end{cases}\\
+\pi^{(1)}_{01}(m,r)&=\max\{0,\lfloor(7r-m+16)/9\rfloor\},\\
+\pi^{(1)}_{10}(m,r)&=\begin{cases}\lfloor(7r+2)/9\rfloor,&m\le1,\ r\ge11,\\ \lfloor(7r-3)/9\rfloor,&m=0,\ 1\le r\le10,\\ \max\{0,\lfloor(7r-m-2)/9\rfloor\},&\text{otherwise},\end{cases}\\
+\pi^{(1)}_{11}(m,r)&=\begin{cases}\lfloor(7r+4)/9\rfloor+1,&m\le1,\ r\ge7,\\ \lfloor(7r+2)/9\rfloor+1,&m=0,\\ \max\{0,\lfloor(7r-m+3)/9\rfloor+1\},&\text{otherwise}.\end{cases}
+\end{aligned}
+\]
+
+\subsection{Clipped weights}
+Banerjee and Smoot also use weight functions $\theta^{(\epsilon)}_\beta(m)$, $\epsilon,\beta\in\{0,1\}$, which say how divisible by $7$ the coefficient of $y^\beta x^m$ must be. For $\epsilon=1$ their initial values are negative; we replace them by $0$ (\emph{clipping}). The resulting weights are
+\[
+\omega^{(1)}_0(m)=\begin{cases}0,&1\le m\le5,\\ \lfloor\frac{7m-28}9\rfloor,&m\ge6,\end{cases}\qquad
+\omega^{(1)}_1(m)=\begin{cases}0,&0\le m\le3,\\ \lfloor\frac{7m-14}9\rfloor,&m\ge4,\end{cases}
+\]
+\[
+\omega^{(0)}_0(m)=\begin{cases}0,&1\le m\le2,\\ \lfloor\frac{7m-16}9\rfloor,&m\ge3,\end{cases}\qquad
+\omega^{(0)}_1(m)=\begin{cases}0,&0\le m\le1,\\ \lfloor\frac{7m-5}9\rfloor,&m\ge2.\end{cases}
+\]
+
+\begin{definition}\label{def:lattice}
+For $\epsilon\in\{0,1\}$ and $n\ge1$, let $W^{(\epsilon)}_n$ be the set of finite sums
+\[
+\frac1{z^n}\sum_{\beta=0}^1\ \sum_{m\ge1-\beta}a_\beta(m)\,7^{\omega^{(\epsilon)}_\beta(m)}\,y^\beta x^m,\qquad a_\beta(m)\in\Rl .
+\]
+\end{definition}
+
+In words: a function in $W^{(\epsilon)}_n$ is a polynomial in $x,y$ without constant term, divided by $z^n$, whose coefficient of $y^\beta x^m$ is divisible by $7^{\omega^{(\epsilon)}_\beta(m)}$ in $\Rl$. Since all weights are nonnegative and $z^{-1}\in\Z[[q]]$, every element of $W^{(\epsilon)}_n$ has $q$-expansion in $\Rl[[q]]$. The ring $\Rl$, rather than $\Z$, is essential: several functions below have denominators $4$, $5$ or $64$.
+
+\begin{lemma}\label{lem:monotone}
+If $N\ge n\ge1$, then $W^{(\epsilon)}_n\subseteq W^{(\epsilon)}_N$. More generally, a polynomial $A(x)+yB(x)$ with $A(0)=0$ whose coefficients satisfy the weight bounds lies in $W^{(\epsilon)}_N$ for every $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+Multiply numerator and denominator by $z^{N-n}=(1+7x)^{N-n}$. Raising the power of $x$ by $j$ comes with a factor $7^j$, and the weights satisfy $\omega^{(\epsilon)}_\beta(m+j)\le\omega^{(\epsilon)}_\beta(m)+j$, as the explicit formulas show.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptions}
+The inequality
+\[
+\pi^{(1)}_{\beta\gamma}(m,r)+\omega^{(1)}_\beta(m)\ge1+\omega^{(0)}_\gamma(r)
+\]
+fails exactly for $(\beta,\gamma,r)=(0,0,1)$ with $1\le m\le5$ and for $(\beta,\gamma,r)=(1,0,1)$ with $0\le m\le3$, and every failure is by exactly $1$. The inequality with $\omega^{(0)}$ and $\omega^{(1)}$ exchanged fails exactly for $(\beta,\gamma,r)=(0,0,1)$ with $1\le m\le3$ and for $(\beta,\gamma,r)=(1,0,1)$ with $0\le m\le1$, again by exactly $1$.
+\end{lemma}
+
+\begin{proof}
+The question reduces to a finite rectangle. Once $m\ge6$ (for $\beta=0$) or $m\ge4$ (for $\beta=1$), increasing $m$ by $9$ increases the input weight by $7$ and decreases $\pi^{(1)}$ by at most $1$, so the difference of the two sides grows by at least $6$; hence it suffices to take $1-\beta\le m\le14$. For these $m$, all branches in $r$ are stable from $r=20$ on, and increasing $r$ by $9$ increases both $\pi^{(1)}$ and the output weight by $7$; hence it suffices to take $1-\gamma\le r\le28$. Checking this finite rectangle gives exactly the stated lists.
+\end{proof}
+
+The important point is that every exception has output index $(\gamma,r)=(0,1)$, that is, it lands on the single monomial $x$.
+
+\begin{lemma}[Cancellation at the fixed cusp]\label{lem:transfer}
+Let $n\ge1$.
+\begin{enumerate}[label=(\roman*)]
+\item If $f\in W^{(1)}_n$ and $f(C)=0$, then $U_7f/7\in W^{(0)}_{7n}$ and $(U_7f/7)(C)=0$.
+\item If $f\in W^{(0)}_n$ and $f(C)=0$, then $U_7f/7\in W^{(1)}_{7n}$ and $(U_7f/7)(C)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove (i); (ii) is identical. The expansion of \cite[Theorem~3.1, $\alpha=1$]{BanerjeeSmoot}, extended $\Rl$-linearly, and Lemma~\ref{lem:exceptions} give
+\[
+U_7f=\frac{c\,x+7G}{z^{7n}},
+\]
+where $c\in\Rl$ collects the exceptional contributions and $G$ satisfies the $W^{(0)}$ weight bounds. By Lemma~\ref{lem:fixed}, $(U_7f)(C)=f(C)=0$. The coefficients of $G$ lie in $\Rl$, and $x(C),y(C),z(C)\in\Rl$ with $x(C)$ and $z(C)$ units of $\Rl$; so $G(C)\in\Rl$, and $c\,x(C)+7G(C)=0$ forces $c\in7\Rl$. Thus $U_7f/7\in W^{(0)}_{7n}$, and it vanishes at $C$ because $U_7f$ does.
+\end{proof}
+
+\section{The first iterate and the main tower}\label{sec:main}
+
+Put $F=\Phi_{49}(q)=\eta(2\tau)\eta(49\tau)^2/(\eta(\tau)^2\eta(98\tau))$.
+
+\begin{lemma}\label{lem:first}
+$U_7F=1+176x+1792x^2+3584x^3-112y-896xy$. Equivalently, with $u=1+8x$ and $w=1+8y$, $U_7F=u(7u^2+7u+1-14w)$.
+\end{lemma}
+
+\begin{proof}
+By Ligozat's formula, the orders of $F$ at the cusps of $X_0(98)$ with denominators $1$, $2$, $7$, $14$, $49$, $98$ are $-6$, $0$, $0$, $0$, $6$, $0$; so $F$ has a single pole, of order $6$, at $[0]$. Since $7^2\mid98$, $U_7F$ is a modular function on $\Gamma_0(14)$. In $U_7F=\frac17\sum_jF((\tau+j)/7)$, only the term $j=0$ can have a pole at $[0]$, and the local parameter of $X_0(98)$ at $0$ for $F(\tau/7)$ is exactly the local parameter of $X_0(14)$ at $0$; the other terms are holomorphic at the relevant cusps. So $U_7F\in L(6[0])$, which has basis $1,x,x^2,x^3,y,xy$. The coefficients of $U_7F$ through $q^7$ are
+\[1,\ 64,\ 1040,\ 9904,\ 69568,\ 398640,\ 1967696,\ 8652400,\]
+and the stated polynomial has the same coefficients; by the identity certificate the two agree.
+\end{proof}
+
+\begin{lemma}\label{lem:pole}
+If $f\in L(d[0])$ on $X_0(14)$, then $U_7f\in L(7d[0])$.
+\end{lemma}
+
+\begin{proof}
+Under the maps $\tau\mapsto(\tau+j)/7$, the cusp $[1/2]$ goes to cusps with denominator $2$ or $14$, $[1/7]$ to cusps with denominator $49$, and $[\infty]$ to $[\infty]$; none is $[0]$. Over $[0]$ only $j=0$ contributes a pole, and since the width of $[0]$ is $14$, its local parameter is raised to the seventh power, so the pole order is at most $7d$.
+\end{proof}
+
+Define
+\[
+E_1=\frac{U_7^2F-U_7F}7,\qquad E_{r+1}=\T(E_r):=\frac{U_7E_r}7 ,
+\]
+so that $U_7^{\,r+1}F-U_7^{\,r}F=7^rE_r$, in agreement with Theorem~\ref{thm:residual}.
+
+\begin{lemma}\label{lem:base}
+$E_1\in W^{(1)}_1$ and $E_1(C)=0$. Moreover
+\[
+E_1\equiv42x+27x^2+13x^3+30y+30xy\pmod{49}
+\]
+as a polynomial in $x,y$.
+\end{lemma}
+
+\begin{proof}
+Let $L_1=U_7F\in L(6[0])$. By Lemma~\ref{lem:pole}, $U_7L_1\in L(42[0])$, so $E_1=(U_7L_1-L_1)/7=A(x)+yB(x)$ with $\deg A\le21$ and $\deg B\le19$. Solving for the coefficients exactly from the $q$-expansion (a linear system with rational entries) gives integer coefficients, with equality in both degree bounds, $A(0)=0$, and $7$-adic valuations
+\[
+(1,0,0,2,3,4,4,5,6,7,8,9,10,11,11,12,13,15,16,17,17)
+\]
+for the coefficients of $x,x^2,\dots,x^{21}$ and
+\[
+(0,0,2,3,4,6,5,6,7,8,9,10,11,11,12,13,14,17,18,18)
+\]
+for those of $y,yx,\dots,yx^{19}$. These dominate the weights $\omega^{(1)}$ term by term. To place $E_1$ in $W^{(1)}_1$, write $E_1=(zE_1)/z$; multiplying by $z=1+7x$ adds to each coefficient $7$ times the previous $x$-coefficient, and since the weights increase by at most one per step, $zE_1$ still satisfies the bounds. The solution reproduces further Fourier coefficients not used in the solve, and reduction modulo $49$ gives the displayed congruence. Finally $L_1$ is holomorphic at $C$, so $(U_7L_1)(C)=L_1(C)$ by Lemma~\ref{lem:fixed}, and $E_1(C)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:base}, $E_1\in W^{(1)}_1$ and $E_1(C)=0$. Applying the two parts of Lemma~\ref{lem:transfer} alternately,
+\[
+E_{2k+1}\in W^{(1)}_{7^{2k}},\qquad E_{2k+2}\in W^{(0)}_{7^{2k+1}},\qquad E_r(C)=0\ \text{for all }r .
+\]
+So $E_r\in\Rl[[q]]$. Its definition also shows $E_r\in\Z[1/7][[q]]$, and $\Rl\cap\Z[1/7]=\Z$, so $E_r\in\Z[[q]]$. Hence $U_7^{\,r+1}F-U_7^{\,r}F\in7^r\Z[[q]]$, and comparing coefficients of $q^n$ gives the theorem.
+\end{proof}
+
+\section{The Atkin--Lehner transfer}\label{sec:atkin}
+
+Let
+\[
+V=\begin{pmatrix}2&1\\98&50\end{pmatrix},\qquad\det V=2 .
+\]
+Using the eta-quotient form of $\Phi_{49}$ and the transformation law of $\eta$, one obtains the exact identity
+\begin{equation}\label{eq:AL}
+\Phi_{49}(V\tau)=q^6\,\Psi_{49}(\tau).
+\end{equation}
+To prove it, write
+\begin{gather*}
+V\tau=\begin{pmatrix}1&0\\49&1\end{pmatrix}(2\tau+1),\qquad2V\tau=\begin{pmatrix}2&1\\49&25\end{pmatrix}\tau,\\
+49V\tau=\begin{pmatrix}1&0\\1&1\end{pmatrix}(98\tau+49),\qquad98V\tau=\begin{pmatrix}2&7\\1&4\end{pmatrix}(49\tau+21),
+\end{gather*}
+and use the eta multiplier: for $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in SL_2(\Z)$ with $c>0$,
+\[
+\eta\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=\exp\Bigl(\pi i\Bigl(\frac{a+d}{12c}-s(d,c)-\frac14\Bigr)\Bigr)(c\tau+d)^{1/2}\eta(\tau),
+\]
+where $s(d,c)$ is the Dedekind sum. For the four matrices displayed, the phase exponents in parentheses are $-49/12$, $-2$, $-1/12$ and $1/4$, and the translations in the arguments contribute $1/12$, $0$, $49/12$ and $21/12$. With the powers occurring in $\Phi_{49}$, the numerator has total exponent $6$ and the denominator $-6$, so the multiplier is $e^{12\pi i}=1$; the square-root factors cancel as well, since numerator and denominator both contribute $98\tau+50$ and $(49\tau+25)^{1/2}$.
+
+For the coordinates, write $dV\tau=\gamma_d(a_d\tau+b_d)$ for $d=1,2,7,14$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$d$ & $\gamma_d$ & $(a_d,b_d)$ & eta phase exponent\\
+\midrule
+$1$ & $\begin{pmatrix}1&0\\49&1\end{pmatrix}$ & $(2,1)$ & $-49/12$\\[6pt]
+$2$ & $\begin{pmatrix}2&1\\49&25\end{pmatrix}$ & $(1,0)$ & $-2$\\[6pt]
+$7$ & $\begin{pmatrix}1&3\\7&22\end{pmatrix}$ & $(14,4)$ & $-1/3$\\[6pt]
+$14$ & $\begin{pmatrix}2&1\\7&4\end{pmatrix}$ & $(7,3)$ & $-1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+After adding $b_d/12$ the phases become $-4,-2,0,0$. The square-root factors are $(98\tau+50)^{1/2}$ for $d=1,7$ and $(49\tau+25)^{1/2}$ for $d=2,14$. Collecting, one finds
+\begin{equation}\label{eq:ALcoords}
+z(V\tau)=\frac1{8z(\tau)},\qquad x(V\tau)=-\frac{1+8x(\tau)}{8(1+7x(\tau))},\qquad1+8y(V\tau)=q^3\Bigl(\frac{\psi(q^7)}{\psi(q)}\Bigr)^4 .
+\end{equation}
+In particular $x(V\tau),y(V\tau)\in\Z_7[[q]]$ and $z(V\tau)^{-1}=8z(\tau)\in\Z[[q]]$, so
+\begin{equation}\label{eq:ALintegral}
+f\in W^{(\epsilon)}_n\implies f(V\tau)\in\Z_7[[q]] .
+\end{equation}
+The substitution does not preserve the polynomial presentation, but it preserves $7$-adic integrality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:companion}]
+The operation $f\mapsto f(V\tau)$ commutes with $U_7$ on modular functions of level $98$. To see this, put $A_j=\begin{pmatrix}1&j\\0&7\end{pmatrix}$ and let $k\in\{0,\dots,6\}$ with $k\equiv4j+4\pmod7$. Then $A_jV=\gamma_jVA_k$ with
+\[
+\gamma_j=\begin{pmatrix}25a-7(1+50j-ak)&-a/2+(1+50j-ak)/7\\14700+4802k&-293-98k\end{pmatrix},\qquad a=2+98j;
+\]
+the congruence on $k$ makes all entries integral, the lower-left entry is divisible by $98$, and $\det\gamma_j=1$. Since $j\mapsto k$ permutes $\{0,\dots,6\}$, averaging over $j$ gives the commutation. From the proof of Theorem~\ref{thm:main}, $U_7^{\,r+1}F-U_7^{\,r}F=7^rE_r$ with $E_r$ in one of the lattices. Substituting $V\tau$ and using \eqref{eq:ALintegral}, the right side lies in $7^r\Z_7[[q]]$. By the commutation and \eqref{eq:AL}, the left side is $U_7^{\,r+1}(q^6\Psi_{49})-U_7^{\,r}(q^6\Psi_{49})$. Since
+\[
+U_7^{\,r}(q^6\Psi_{49})=\sum_{m\ge0}t_{49}\bigl(7^r(m+1)-6\bigr)q^{m+1},
+\]
+comparing coefficients gives the theorem.
+\end{proof}
+
+\section{The residual series and its support}\label{sec:support}
+
+By the mod-$49$ congruence of Lemma~\ref{lem:base} and \eqref{eq:rL},
+\[
+E_1-h\equiv6(x+3x^2+x^3+6y+5xy)=42\,r_L\equiv0\pmod7
+\]
+as $q$-series, because $r_L\in\Z[[q]]$. (As polynomials in $x,y$ the two sides differ modulo $7$; the congruence holds for the $q$-expansions.) Thus $E_1\equiv h=x+2x^2+y\pmod7$.
+
+To locate the zeros of $h$ modulo $7$, we express it through classical modular forms. Amdeberhan and Merca \cite[Theorem~1.9]{AmdeberhanMerca} give
+\[
+x=q\frac{(q^7;q^7)_\infty^4}{(q;q)_\infty^4}-q^3\frac{(q^{14};q^{14})_\infty^7}{(q;q)_\infty^3(q^2;q^2)_\infty(q^7;q^7)_\infty^3}.
+\]
+(Independently: the two eta quotients $\mathcal A=\eta(7\tau)^4/\eta(\tau)^4$ and $\mathcal B=\eta(14\tau)^7/(\eta(\tau)^3\eta(2\tau)\eta(7\tau)^3)$ are modular functions on $\Gamma_0(14)$ with poles of order at most $2$ at $[0]$ and $1$ at $[1/2]$ and no others, and $x-\mathcal A+\mathcal B$ vanishes through $q^3$.) Let $\Delta(\tau)=q(q;q)_\infty^{24}$ and $\Delta_2=\Delta(2\tau)$. Since $(1-X)^7\equiv1-X^7\pmod7$, these give
+\begin{equation}\label{eq:xmod7}
+x\equiv\Delta-\frac{\Delta_2^2}{\Delta}\pmod7 .
+\end{equation}
+Also, $\varphi(-q^7)\equiv\varphi(-q)^7\pmod7$, so by \eqref{eq:y0}
+\[
+1+8y\equiv\varphi(-q)^{24}=\frac{(q;q)_\infty^{48}}{(q^2;q^2)_\infty^{24}}=\frac{\Delta^2}{\Delta_2}\pmod7,\qquad\text{hence}\quad y\equiv\frac{\Delta^2}{\Delta_2}-1\pmod7 .
+\]
+Let $E_6=1-504\sum_{n\ge1}\sigma_5(n)q^n$ be the normalized Eisenstein series of weight $6$, and define
+\begin{equation}\label{eq:Hform}
+\mathcal H=2\Bigl(\Delta-\frac{\Delta_2^2}\Delta\Bigr)^2+E_6^2\Bigl(\Delta-\frac{\Delta_2^2}\Delta+\frac{\Delta^2}{\Delta_2}\Bigr)-E_6^4 .
+\end{equation}
+The quotients $\Delta_2^2/\Delta$ and $\Delta^2/\Delta_2$ are holomorphic eta quotients of weight $12$ on $\Gamma_0(2)$, so $\mathcal H$ is a modular form of weight $24$ on $\Gamma_0(2)$ with integer coefficients. Since $E_6\equiv1\pmod7$,
+\begin{equation}\label{eq:Hh}
+\mathcal H\equiv h\pmod7 .
+\end{equation}
+
+Let $\chi_7(n)=\bigl(\frac n7\bigr)$ be the Legendre symbol modulo $7$. If $\mathcal H=\sum a(n)q^n$, its \emph{quadratic twist} is $\mathcal H\otimes\chi_7=\sum\chi_7(n)a(n)q^n$; it is a modular form of weight $24$ on $\Gamma_0(98)$ with trivial character \cite{Ono}. Both $\mathcal H$ and $\mathcal H\otimes\chi_7$ lie in $M_{24}(\Gamma_0(98))$, and by Sturm's theorem two such forms with integer coefficients are congruent modulo $7$ as soon as their coefficients agree modulo $7$ through $q^B$ with
+\[
+B=\frac{24}{12}\,[SL_2(\Z):\Gamma_0(98)]=2\cdot168=336 .
+\]
+A direct check through $q^{336}$ gives
+\begin{equation}\label{eq:twist}
+\mathcal H\otimes\chi_7\equiv\mathcal H\pmod7 .
+\end{equation}
+
+\begin{proposition}\label{prop:support}
+If $h=\sum_{n\ge1}c(n)q^n$, then $c(n)\equiv0\pmod7$ for $n\equiv0,3,5,6\pmod7$.
+\end{proposition}
+
+\begin{proof}
+If $7\mid n$, the $q^n$-coefficient of $\mathcal H\otimes\chi_7$ is zero, so by \eqref{eq:twist} that of $\mathcal H$ is $0$ modulo $7$. If $\chi_7(n)=-1$, then \eqref{eq:twist} gives $-[q^n]\mathcal H\equiv[q^n]\mathcal H$, and $2$ is invertible modulo $7$. The residue classes with $\chi_7(n)=-1$ are $3,5,6$. Now use \eqref{eq:Hh}.
+\end{proof}
+
+\section{The residual law at every level}\label{sec:residual}
+
+Put
+\[
+H_1=h-\tfrac74x=-\tfrac34x+2x^2+y .
+\]
+By \eqref{eq:cuspvalues}, $h(C)=-7/32$ and $H_1(C)=0$, and $H_1\equiv h\pmod7$ because $7/4\in7\Rl$. All coefficients of $H_1$ are in the range where the clipped weights vanish, so $H_1\in W^{(1)}_1$ by Lemma~\ref{lem:monotone}. Recall $\T(f)=U_7f/7$; by Lemma~\ref{lem:transfer}, $\T$ is defined on every lattice element that vanishes at $C$.
+
+The one additional direction we need is $r_L$, which is not in the lattices. Its cusp value is $r_L(C)=y(C)^2+y(C)-x(C)^3=-55/512$, so
+\begin{equation}\label{eq:J}
+J=r_L-\tfrac{55}{64}x
+\end{equation}
+vanishes at $C$.
+
+\begin{lemma}\label{lem:TJ}
+$\T(J)$ is a polynomial in $x,y$ whose coefficients satisfy the $\omega^{(0)}$ bounds. Hence $\T(J)\in W^{(0)}_N$ for all $N\ge1$, and $\T(J)(C)=0$.
+\end{lemma}
+
+\begin{proof}
+$J$ has pole order at most $6$ at $[0]$, so $\T(J)\in L(42[0])$ and $\T(J)=A_J(x)+yB_J(x)$ with $\deg A_J\le21$, $\deg B_J\le19$. The exact decomposition has coefficient valuations
+\begin{gather*}
+(0,0,0,1,2,3,3,4,5,6,6,7,8,9,9,10,11,13,14,15,15),\\
+(0,0,1,2,3,3,4,5,6,6,7,8,9,9,10,11,12,15,16,16)
+\end{gather*}
+for $x,x^2,\dots,x^{21}$ and $y,yx,\dots,yx^{19}$, which dominate $\omega^{(0)}$. Lemma~\ref{lem:monotone} gives the membership; the cusp value follows from Lemma~\ref{lem:fixed} and $J(C)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:G1}
+Let $G_1=(E_1-H_1)/7$. Then $G_1=6J+R_1^*$ with $R_1^*\in W^{(1)}_1$ and $R_1^*(C)=0$. Consequently $\T(G_1)\in W^{(0)}_7$.
+\end{lemma}
+
+\begin{proof}
+The exact decomposition of $E_1$ gives $G_1=6r_L+R_1$ with $R_1\in W^{(1)}_1$. By \eqref{eq:J}, $G_1=6J+R_1^*$ with $R_1^*=R_1+\frac{165}{32}x$, and $R_1^*\in W^{(1)}_1$ because $x$ has weight zero. Since $G_1$ and $J$ vanish at $C$, so does $R_1^*$. Apply Lemma~\ref{lem:TJ} to $J$ and Lemma~\ref{lem:transfer} to $R_1^*$, then Lemma~\ref{lem:monotone}.
+\end{proof}
+
+Next define the even-parity lift
+\begin{equation}\label{eq:H0}
+H_0=\tfrac15\T(H_1)=\frac{U_7H_1}{35}.
+\end{equation}
+By Lemma~\ref{lem:transfer}, $H_0(C)=0$. Since $H_1\in L(4[0])$, $H_0\in L(28[0])$, and the exact decomposition $H_0=A_0(x)+yB_0(x)$ has $\deg A_0\le14$, $\deg B_0\le12$ and coefficient valuations
+\[
+(0,0,1,1,2,3,4,4,5,6,8,9,10,10),\qquad(0,1,1,2,3,4,4,5,6,7,10,11,11),
+\]
+which dominate $\omega^{(0)}$; so $H_0\in W^{(0)}_N$ for all $N$. The three coefficients of valuation zero are $1,2,1$ modulo $7$ on $x,x^2,y$, so
+\begin{equation}\label{eq:H0mod7}
+H_0\equiv x+2x^2+y=h\pmod7 .
+\end{equation}
+
+\begin{lemma}[The parity defect]\label{lem:K}
+Define
+\[
+K=\frac{\T(H_0)-5H_1}7=\frac{U_7H_0-35H_1}{49}.
+\]
+Then $K\in W^{(1)}_7$ and $K(C)=0$; equivalently $\T(H_0)=5H_1+7K$.
+\end{lemma}
+
+\begin{proof}
+We show more: $K$ is a polynomial satisfying the $\omega^{(1)}$ bounds. Since $H_0\in L(28[0])$, Lemma~\ref{lem:pole} gives $K\in L(196[0])$, so
+\[
+K=\sum_{m=1}^{98}a_mx^m+y\sum_{m=0}^{96}b_mx^m ;
+\]
+the constant term is zero because $K(\infty)=0$. Solving exactly for the $195$ coefficients from the $q$-expansion through $q^{200}$ (which certifies the identity, since the difference would have at most $196$ poles and a zero of order at least $201$), one finds $\nu_7(a_m)\ge\omega^{(1)}_0(m)$ and $\nu_7(b_m)\ge\omega^{(1)}_1(m)$ for every index; Table~\ref{tab:K} lists the valuations. These are statements about the unique presentation in $\Q[x]\oplus y\Q[x]$, not just about $q$-coefficients. Lemma~\ref{lem:monotone} gives $K\in W^{(1)}_N$ for every $N$. (As a cross-check, the coefficients of $x$, $x^2$, $y$ in $49z^7K$ are $196,196,49$ modulo $343$.) Finally $H_0(C)=H_1(C)=0$ and Lemma~\ref{lem:fixed} give $K(C)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:residual}]
+By Lemma~\ref{lem:G1}, $E_1=H_1+7G_1$, and
+\[
+E_2=\T(E_1)=5H_0+7G_2,\qquad G_2:=\T(G_1)\in W^{(0)}_7,\quad G_2(C)=0 .
+\]
+By Lemma~\ref{lem:K},
+\[
+E_3=\T(E_2)=25H_1+7\bigl(5K+\T(G_2)\bigr),
+\]
+and by Lemmas~\ref{lem:transfer}, \ref{lem:monotone} and~\ref{lem:K} the bracket lies in $W^{(1)}_{49}$ and vanishes at $C$. In general, an odd-to-even step uses the exact identity $\T(H_1)=5H_0$, and an even-to-odd step uses $\T(H_0)=5H_1+7K$. The corrections stay in the appropriate lattices, because $K$ embeds in every larger odd lattice (Lemma~\ref{lem:monotone}) and Lemma~\ref{lem:transfer} propagates every correction vanishing at $C$. Hence for every $r\ge1$
+\[
+E_r=5^{r-1}H_{r\bmod2}+7G_r
+\]
+with $G_r$ having $7$-integral $q$-expansion. Since $H_1\equiv h$ and $H_0\equiv h$ modulo $7$ by \eqref{eq:H0mod7}, $E_r\equiv5^{r-1}h\pmod7$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:extra}]
+Theorem~\ref{thm:residual} gives $(\pb(7^{r+1}n)-\pb(7^rn))/7^r\equiv5^{r-1}[q^n]h\pmod7$; apply Proposition~\ref{prop:support}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+Since $x=q+O(q^2)$ and $y=q+O(q^2)$, $[q^1]h=2$, so Theorem~\ref{thm:residual} gives $(\pb(7^{r+1})-\pb(7^r))/7^r\equiv2\cdot5^{r-1}\not\equiv0\pmod7$.
+\end{proof}
+
+\section{Relation to previous work}\label{sec:previous}
+The quotient $\Phi_{49}$ is the generating function of $49$-regular overpartitions, in Shen's terminology \cite{Shen}. Congruences for $\ell$-regular overpartitions have been studied from several directions: Barman and Ray treat $\ell=4,8,9$ and Andrews' singular overpartitions \cite{BarmanRay}, and Ray and Barman obtain infinite families, principally modulo $4$, $8$, $16$ and, in one case, $6$ \cite{RayBarman}. These concern different progressions and moduli from the $7$-adic stabilization studied here. For ordinary regular partitions, Adiga and Ranganatha prove congruences modulo powers of $7$ for the $7$- and $49$-regular partition functions \cite{AdigaRanganatha}, and Tang proves internal congruences modulo powers of $5$, $7$ and $13$ for several partition functions \cite{Tang}; again the generating functions differ from the overpartition theta quotient considered here. The closest predecessors from the modular-function viewpoint are Chern and Tang's results modulo powers of $3$ \cite{ChernTang}, Banerjee and Smoot's genus-one localization method on $X_0(14)$ \cite{BanerjeeSmoot}, and Chern, Smoot and Tang's framework for the prime-$3$ and prime-$5$ theta quotients \cite{ChernSmootTang}. To the author's knowledge, Theorem~\ref{thm:main}, its companion Theorem~\ref{thm:companion}, and the residual law of Theorem~\ref{thm:residual} have not appeared before.
+
+\section{Exact certificates and computer checks}\label{sec:verification}
+
+Several steps rely on finite exact computations: Proposition~\ref{prop:curve}, Lemmas~\ref{lem:exceptions}, \ref{lem:first}, \ref{lem:base}, \ref{lem:TJ}, \ref{lem:G1} and~\ref{lem:K}, the decomposition of $H_0$, and the twist congruence \eqref{eq:twist}. They are carried out with integer and rational arithmetic only.
+
+\emph{Products.} For $P(q)=\prod_d\prod_{m\ge1}(1-q^{dm})^{e_d}=\sum p_nq^n$, logarithmic differentiation gives $p_0=1$ and $np_n=\sum_{k=1}^nb_kp_{n-k}$ with $b_k=-\sum_{d\mid k}e_d\,d\,\sigma_1(k/d)$; the division by $n$ is checked to be exact. $U_7$ is extraction of every seventh coefficient.
+
+\emph{Decompositions.} For a pole bound $d$ we use the basis \eqref{eq:basis} (with $d$ elements) and solve against the coefficients of $q^0,\dots,q^{d+e}$ for a few extra rows $e$ by fraction-free Gaussian elimination with row pivoting; the extra rows are needed because the first $d$ Fourier coefficients alone need not give a nonsingular system. The resulting identity is certified by the divisor bound.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+function & pole bound $d$ & coefficients compared & largest index of the input used\\
+\midrule
+$U_7F$ & 6 & $q^0,\dots,q^{7}$ & 49\\
+$E_1$ & 42 & $q^0,\dots,q^{60}$ & 2940\\
+$\T(J)$ & 42 & $q^0,\dots,q^{60}$ & 420\\
+$H_0$ & 28 & $q^0,\dots,q^{60}$ & 420\\
+$K$ & 196 & $q^0,\dots,q^{200}$ & 1400\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All cusp-value claims are checked by substituting $x=y=-1/8$ into the exact coefficients, and $R_1^*=(E_1-H_1)/7-6J$ is formed and tested directly. For \eqref{eq:twist}, the reductions \eqref{eq:xmod7}--\eqref{eq:Hh} and the congruence are checked through $q^{336}$; modulo $7$, $h$ begins
+\[
+h\equiv2q+4q^2+q^4+2q^8+4q^9+2q^{11}+\cdots\pmod7 .
+\]
+
+An independent implementation of all these computations, together with direct numerical checks of the main results, is available at
+\begin{center}
+\url{https://github.com/ramanujamath/phi49-internal-congruences-mod7}
+\end{center}
+It recomputes every decomposition and valuation list above (including Table~\ref{tab:K}), the exception lists of Lemma~\ref{lem:exceptions}, the eta multiplier phases and matrix identities of Section~\ref{sec:atkin} (with \eqref{eq:AL} and \eqref{eq:ALcoords} also confirmed numerically), and checks Theorems~\ref{thm:main}--\ref{thm:residual} and Corollaries~\ref{cor:extra}--\ref{cor:sharp} directly for $r\le4$ using the coefficients of $\Phi_{49}$ and $\Psi_{49}$ up to $q^{7^6}$.
+
+\begin{table}[ht]
+\centering
+\caption{The $7$-adic valuations of the coefficients of the parity defect $K$ (Lemma~\ref{lem:K}).}\label{tab:K}
+\small
+\begin{tabular}{ccl}
+\toprule
+coefficient & indices & valuations, in increasing index order\\
+\midrule
+$a_m$ & 1--14 & 0, 0, 0, 0, 1, 2, 3, 3, 4, 5, 7, 8, 9, 9\\
+$a_m$ & 15--28 & 10, 11, 12, 13, 14, 15, 16, 16, 17, 18, 21, 21, 22, 22\\
+$a_m$ & 29--42 & 23, 24, 25, 27, 28, 29, 29, 30, 31, 32, 34, 35, 36, 36\\
+$a_m$ & 43--56 & 37, 38, 39, 41, 42, 43, 43, 43, 44, 45, 47, 48, 49, 49\\
+$a_m$ & 57--70 & 50, 51, 52, 54, 55, 56, 56, 57, 58, 59, 61, 62, 63, 63\\
+$a_m$ & 71--84 & 64, 65, 66, 69, 70, 71, 71, 73, 74, 75, 76, 77, 78, 78\\
+$a_m$ & 85--98 & 80, 81, 82, 83, 84, 85, 85, 86, 87, 88, 90, 91, 92, 91\\
+$b_m$ & 0--13 & 0, 0, 0, 1, 2, 3, 3, 4, 5, 6, 8, 9, 10, 10\\
+$b_m$ & 14--27 & 11, 12, 13, 14, 15, 17, 16, 17, 18, 19, 21, 22, 23, 23\\
+$b_m$ & 28--41 & 24, 25, 26, 28, 29, 30, 30, 31, 32, 33, 35, 36, 37, 37\\
+$b_m$ & 42--55 & 38, 39, 40, 42, 43, 43, 43, 44, 45, 46, 48, 49, 50, 50\\
+$b_m$ & 56--69 & 51, 52, 53, 55, 56, 58, 57, 58, 59, 60, 62, 63, 64, 64\\
+$b_m$ & 70--83 & 65, 66, 67, 71, 74, 73, 73, 74, 75, 76, 78, 80, 79, 81\\
+$b_m$ & 84--96 & 82, 83, 83, 84, 85, 86, 86, 87, 88, 89, 93, 93, 93\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Declarations}
+\noindent\textbf{Funding.} The author received no funding for this work.
+
+\noindent\textbf{Conflict of interest.} The author declares no conflict of interest.
+
+\noindent\textbf{Data and code availability.} No datasets were used. The verification programs and their recorded output are in the repository cited in Section~\ref{sec:verification}.
+
+\noindent\textbf{Author contributions.} The sole author conceived the project, carried out the mathematical analysis and computations, and wrote the original manuscript.
+
+\noindent\textbf{AI assistance.} Claude (Anthropic) was used to revise the exposition, audit the arguments, and write the independent verification programs. The author is responsible for the mathematical content and the final text.
+
+\begin{thebibliography}{99}
+
+\bibitem{AdigaRanganatha}
+C.~Adiga and D.~Ranganatha, \emph{Congruences for $7$ and $49$-regular partitions modulo powers of $7$}, Ramanujan J. \textbf{46} (2018), 821--833. \url{https://doi.org/10.1007/s11139-017-9936-z}
+
+\bibitem{AmdeberhanMerca}
+T.~Amdeberhan and M.~Merca, \emph{From crank to congruences}, Mediterr. J. Math. \textbf{22} (2025), Article~190. \url{https://doi.org/10.1007/s00009-025-02955-7}
+
+\bibitem{BanerjeeSmoot}
+K.~Banerjee and N.~A.~Smoot, \emph{$2$-elongated plane partitions and powers of $7$: the localization method applied to a genus $1$ congruence family}, Canad. J. Math., First View (2025), 1--43. \url{https://doi.org/10.4153/S0008414X25101120}
+
+\bibitem{BarmanRay}
+R.~Barman and C.~Ray, \emph{Congruences for $\ell$-regular overpartitions and Andrews' singular overpartitions}, Ramanujan J. \textbf{45} (2018), no.~2, 497--515. \url{https://doi.org/10.1007/s11139-016-9860-7}
+
+\bibitem{ChernSmootTang}
+S.~Chern, N.~A.~Smoot and D.~Tang, \emph{On the occurrence of congruence multiplicities between Ramanujan's theta functions}, arXiv:2609.02592v1 (2026).
+
+\bibitem{ChernTang}
+S.~Chern and D.~Tang, \emph{Ramanujan's theta functions and internal congruences modulo arbitrary powers of $3$}, J. Math. Anal. Appl. \textbf{542} (2025), no.~2, Article~128800. \url{https://doi.org/10.1016/j.jmaa.2024.128800}
+
+\bibitem{DiamondShurman}
+F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Grad. Texts in Math. \textbf{228}, Springer, New York, 2005.
+
+\bibitem{Ono}
+K.~Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-Series}, CBMS Regional Conf. Ser. in Math. \textbf{102}, Amer. Math. Soc., Providence, 2004.
+
+\bibitem{RayBarman}
+C.~Ray and R.~Barman, \emph{Infinite families of congruences for $k$-regular overpartitions}, Int. J. Number Theory \textbf{14} (2018), no.~1, 19--29. \url{https://doi.org/10.1142/S1793042118500021}
+
+\bibitem{Shen}
+E.~Y.~Y.~Shen, \emph{Arithmetic properties of $\ell$-regular overpartitions}, Int. J. Number Theory \textbf{12} (2016), no.~3, 841--852. \url{https://doi.org/10.1142/S1793042116500548}
+
+\bibitem{Tang}
+D.~Tang, \emph{Internal congruences modulo powers of $5$, $7$ and $13$ for certain partition functions}, Int. J. Number Theory \textbf{21} (2025), no.~4, 857--871. \url{https://doi.org/10.1142/S1793042125500423}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,47 @@
+== check_weights.py
+Clipped weights: closed forms and omega(m+j) <= omega(m)+j hold (Lemma 4.1).
+Lemma 4.2: the failures of both inequalities are exactly the listed sets, each with defect 1 and output monomial x; confirmed on m <= 14, r <= 28 and on m, r <= 200.
+   (0 s)
+
+== check_cusps.py
+Eta-quotient orders: z (-2, 2, 0, 0), y0 (-3, 0, 3, 0) on X_0(14); F (-6, 0, 0, 0, 6, 0) on X_0(98).
+Cusp values at C = [1/7]: z(C) = 1/8 and (1 + 8y)(C) = 0 numerically, so x(C) = y(C) = -1/8.
+Lemma 3.1: the seven limit points (1+7j)/49 are cusps equivalent to [1/7] on Gamma_0(14).
+   (0 s)
+
+== check_identities.py
+Prop. 2.1, its rearrangements, identity (1), 1+8y = (phi(-q^7)/phi(-q))^4 and the Amdeberhan-Merca formula for x hold through q^430; x = y = -1/8 lies on the curve.
+Lemma 5.1: U_7 F equals the stated polynomial through q^427; the printed coefficients check.
+Lemma 5.3: E_1 = A(x) + yB(x), deg A = 21, deg B = 19; valuation vectors as printed; z E_1 meets the clipped weights; E_1 = 42x+27x^2+13x^3+30y+30xy (mod 49); E_1(C) = 0.
+Lemma 8.1: T(J) in L(42[0]) with the printed valuations; meets the omega^(0) weights; T(J)(C) = 0.
+Lemma 8.2: R_1^* = G_1 - 6J lies in W_1^(1) and vanishes at C.
+(12)-(13): H_0 in L(28[0]) with the printed valuations; H_0 = x + 2x^2 + y (mod 7); H_0(C) = 0.
+Cusp values: h(C) = -7/32, H_1(C) = 0, r_L(C) = -55/512, J(C) = 0.
+   (1 s)
+
+== check_parity_defect.py
+Prop. 2.1, its rearrangements, identity (1), 1+8y = (phi(-q^7)/phi(-q))^4 and the Amdeberhan-Merca formula for x hold through q^430; x = y = -1/8 lies on the curve.
+Lemma 5.1: U_7 F equals the stated polynomial through q^427; the printed coefficients check.
+Lemma 5.3: E_1 = A(x) + yB(x), deg A = 21, deg B = 19; valuation vectors as printed; z E_1 meets the clipped weights; E_1 = 42x+27x^2+13x^3+30y+30xy (mod 49); E_1(C) = 0.
+Lemma 8.1: T(J) in L(42[0]) with the printed valuations; meets the omega^(0) weights; T(J)(C) = 0.
+Lemma 8.2: R_1^* = G_1 - 6J lies in W_1^(1) and vanishes at C.
+(12)-(13): H_0 in L(28[0]) with the printed valuations; H_0 = x + 2x^2 + y (mod 7); H_0(C) = 0.
+Cusp values: h(C) = -7/32, H_1(C) = 0, r_L(C) = -55/512, J(C) = 0.
+--
+Lemma 8.3: K in L(196[0]) solved exactly (35 s); reproduces q^0..q^200; a_0 = 0; K(C) = 0; all coefficients meet omega^(1).
+  49 z^7 K: coefficients of x, x^2, y mod 343 = (196, 196, 49) (paper: (196, 196, 49))
+  Table 1 matches the computed valuations exactly.
+   (36 s)
+
+== check_atkin_lehner.py
+Matrix factorizations of dV (d = 1, 2, 7, 14, 49, 98) and the eta phase exponents -49/12, -2, -1/12, 1/4, -1/3, -1/4 check (exact Dedekind sums).
+Commutation: A_j V = gamma_j V A_k with gamma_j in Gamma_0(98) for all j; j -> k is a permutation; the printed gamma_j formula checks.
+(3) Phi_49(V tau) = q^6 Psi_49(tau), (4) z(V tau) = 1/(8 z(tau)), (5) 1 + 8y(V tau) = q^3 (psi(q^7)/psi(q))^4 hold numerically (max relative error 2.5e-12).
+   (0 s)
+
+== check_congruences.py
+Theorems 1.1 and 1.3, Corollaries 1.4 and 1.5: checked for r = 1..4 (2804 pairs, coefficients up to q^117649); Theorem 1.2 likewise.
+Section 7: (6), (7), H = h (mod 7) and H (x) chi_7 = H (mod 7) hold through q^336 = the Sturm bound (24/12)*168; h vanishes mod 7 on n = 0, 3, 5, 6 (mod 7).
+   (101 s)
+
+All checks passed.
